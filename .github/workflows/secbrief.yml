@@ -1,0 +1,16 @@
+name: SecBrief Security Scan
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  secbrief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SecBrief Scan
+        uses: AditthyaSS/secbrief-action@v1
+        with:
+          api-key: ${{ secrets.SECBRIEF_API_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fail-on-severity: critical
+          secbrief-api-url: https://adi576-secbrief.hf.space
